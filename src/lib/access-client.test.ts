@@ -138,3 +138,51 @@ describe("Account Center API", () => {
     expect(calls).toBe(0);
   });
 });
+
+test("MCP connections use the account origin and keep revisions on edit", async () => {
+  const preset = {
+    id: "pod-stack",
+    url: "https://mcp.merchbase.co/mcp/pod-stack",
+    name: "Pod Stack",
+    products: ["factory"],
+  };
+  const change = {
+    action: "update" as const,
+    id: preset.id,
+    revision: 2,
+    products: preset.products,
+    enabled: true,
+    name: preset.name,
+  };
+  const result = await createAccessClient({
+    fetch: async (path, options) => {
+      expect(path).toBe("/account/api/mcp-connections");
+      expect(options?.credentials).toBe("same-origin");
+      expect(JSON.parse(String(options?.body))).toEqual(change);
+      return Response.json({
+        products: [{ id: "factory", title: "Factory" }],
+        presets: [preset],
+        connections: [{ ...preset, revision: 3, enabled: true, lastUsed: null, preset: true }],
+      });
+    },
+  }).connections(change);
+  expect(result.connections[0].revision).toBe(3);
+});
+test("never offers a foreign MCP URL for copying", async () => {
+  const client = createAccessClient({
+    fetch: async () =>
+      Response.json({
+        products: [{ id: "factory", title: "Factory" }],
+        connections: [],
+        presets: [
+          {
+            id: "factory",
+            name: "Factory",
+            products: ["factory"],
+            url: "https://mcp.merchbase.co.example.com/mcp",
+          },
+        ],
+      }),
+  });
+  await expect(client.connections()).rejects.toThrow("unavailable");
+});

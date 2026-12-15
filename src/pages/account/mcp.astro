@@ -1,0 +1,13 @@
+---
+import { AccountApp } from "@/components/account/account-app";
+import AccountLayout from "@/layouts/account-layout.astro";
+---
+
+<AccountLayout description="Choose which MerchBase products your agents can use." title="MCP connections">
+  <AccountApp
+    client:only="react"
+    section="mcp"
+  >
+    <div class="h-80 animate-pulse rounded-xl bg-gray-100" slot="fallback"></div>
+  </AccountApp>
+</AccountLayout>

@@ -12,7 +12,7 @@ export const AccountOverview = () => (
     <p className="mt-5 max-w-[56ch] text-pretty text-base/7 text-gray-600">
       Manage your access and the credentials you use across Merchbase products.
     </p>
-    <div className="mt-10 grid gap-5 lg:grid-cols-3">
+    <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
       <OverviewCard
         background="bg-[#F1EAFB]"
         description="Review your Merchbase identity and how you sign in."
@@ -36,6 +36,14 @@ export const AccountOverview = () => (
         index="03"
         label="API keys"
         textColor="text-[#173A78]"
+      />
+      <OverviewCard
+        background="bg-[#DEF5E9]"
+        description="Choose products for your AI assistants."
+        href="/account/mcp/"
+        index="04"
+        label="MCP connections"
+        textColor="text-[#134E3D]"
       />
     </div>
   </section>

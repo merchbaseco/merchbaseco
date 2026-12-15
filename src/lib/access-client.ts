@@ -18,13 +18,14 @@ export interface CreatedApiKey {
   metadata: Pick<ApiKeyMetadata, "clientId" | "expiresAt" | "name" | "providerId">;
 }
 type Fetch = (input: string | URL | Request, init?: RequestInit) => Promise<Response>;
-type ErrorKind = "not_found" | "unauthenticated" | "denied" | "unavailable";
+type ErrorKind = "conflict" | "not_found" | "unauthenticated" | "denied" | "unavailable";
 
 export class AccessClientError extends Error {
   readonly kind: ErrorKind;
   constructor(kind: ErrorKind) {
     super(
       {
+        conflict: "This connection changed elsewhere. Refresh the page before editing it again.",
         unauthenticated: "Your Merchbase session has expired. Sign in again.",
         denied: "This sign-in is not enabled for this action. Contact Merchbase for access.",
         not_found: "That API key could not be found. Refresh the list and try again.",
@@ -61,6 +62,8 @@ export const createAccessClient = ({
         redirect: "error",
         signal: controller.signal,
       });
+      if (response.status === 409 && path === "/mcp-connections")
+        throw new AccessClientError("conflict");
       if (response.status === 401) throw new AccessClientError("unauthenticated");
       if (response.status === 403) throw new AccessClientError("denied");
       if (response.status === 404)
@@ -83,6 +86,12 @@ export const createAccessClient = ({
     }
   };
   return {
+    connections: (input?: ConnectionChange) =>
+      request(
+        "/mcp-connections",
+        async (response) => parseConnections(await json(response)),
+        input,
+      ),
     me: (): Promise<AccessProfile> =>
       request("/me", async (response) => parseProfile(await json(response))),
     listApiKeys: (): Promise<ApiKeyMetadata[]> =>
@@ -182,3 +191,66 @@ const isTime = (value: unknown): value is number =>
 const isNullableTime = (value: unknown): value is number | null => value === null || isTime(value);
 const isAccessState = (value: unknown): value is AccessState =>
   value === "granted" || value === "not_granted";
+
+export interface Preset {
+  id: string;
+  name: string;
+  products: string[];
+  url: string;
+}
+export interface Connection extends Preset {
+  enabled: boolean;
+  revision: number;
+  preset: boolean;
+  lastUsed: number | null;
+}
+export interface Catalog {
+  products: { id: string; title: string }[];
+  connections: Connection[];
+  presets: Preset[];
+}
+type ConnectionChange =
+  | { action: "create"; name: string; products: string[] }
+  | ({ action: "update" } & Pick<Connection, "id" | "name" | "products" | "revision" | "enabled">)
+  | { action: "remove"; id: string; revision: number };
+const parseConnections = (input: unknown): Catalog => {
+  const data = record(input);
+  if (
+    !Array.isArray(data.connections) ||
+    !Array.isArray(data.products) ||
+    !Array.isArray(data.presets)
+  )
+    throw new AccessClientError("unavailable");
+  const products = data.products.map((item) => {
+    const { id, title } = record(item);
+    if (typeof id !== "string" || typeof title !== "string")
+      throw new AccessClientError("unavailable");
+    return { id, title };
+  });
+  const preset = (value: unknown): Preset => {
+    const { id, name, products: keys, url } = record(value);
+    if (
+      typeof id !== "string" ||
+      typeof name !== "string" ||
+      !Array.isArray(keys) ||
+      !keys.length ||
+      !keys.every((key) => products.some((p) => p.id === key)) ||
+      typeof url !== "string" ||
+      !/^https:\/\/mcp\.merchbase\.co\/mcp(?:\/(?:c\/)?[a-z0-9-]+)?$/u.test(url)
+    )
+      throw new AccessClientError("unavailable");
+    return { id, name, url, products: keys };
+  };
+  const connections = data.connections.map((item) => {
+    const { enabled, revision, preset: fixed, lastUsed } = record(item);
+    if (
+      typeof enabled !== "boolean" ||
+      typeof fixed !== "boolean" ||
+      !isNullableTime(lastUsed) ||
+      !isTime(revision)
+    )
+      throw new AccessClientError("unavailable");
+    return { ...preset(item), enabled, revision, lastUsed, preset: fixed };
+  });
+  return { products, presets: data.presets.map(preset), connections };
+};

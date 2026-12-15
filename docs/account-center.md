@@ -17,6 +17,7 @@ protects `/account` and its pages. The Access Worker owns the narrow zone route
 | `/account` | Overview |
 | `/account/profile` | Stable Merchbase identity and provider-managed sign-in information |
 | `/account/access` | Current suite grant, grant expiry, and service access |
+| `/account/mcp` | Copy presets and manage saved MCP product selections |
 | `/account/api-keys` | Create, inspect, and retire user-owned machine credentials |
 
 The sign-in page accepts `return_url` and legacy `redirect_url` only for local
@@ -88,3 +89,12 @@ route, and exact Access policies. Do not push this frontend ahead of that
 backend. Protect production account pages and review preview deployment
 protection. The Worker must reject missing or wrong-audience assertions even
 when called directly.
+
+## MCP connections
+
+The same-origin `/account/api/mcp-connections` route returns presets and the
+signed-in user's saved selections. Presets first appear as saved connections
+after initialization. All clients using a preset as that user share its
+selection. Create a custom URL for independent settings. Pause disables a URL
+for that user. Removing a custom URL is permanent. Neither operation revokes
+Cloudflare OAuth credentials. Reconnect the client to refresh discovery.

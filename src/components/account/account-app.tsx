@@ -7,11 +7,13 @@ import { AccountAccess, AccountProfile } from "./account-profile";
 import { AccountMessage } from "./account-ui";
 import { ApiKeysSection } from "./api-keys-section";
 
-type AccountSection = "overview" | "profile" | "access" | "api-keys";
+import { McpConnections } from "./mcp-connections";
+type AccountSection = "mcp" | "overview" | "profile" | "access" | "api-keys";
 const navigation: Array<{ href: string; id: AccountSection; label: string }> = [
   { href: "/account/", id: "overview", label: "Overview" },
   { href: "/account/profile/", id: "profile", label: "Profile" },
   { href: "/account/access/", id: "access", label: "Access" },
+  { href: "/account/mcp/", id: "mcp", label: "MCP connections" },
   { href: "/account/api-keys/", id: "api-keys", label: "API keys" },
 ];
 type AccountState =
@@ -78,6 +80,8 @@ export const AccountApp = ({ section }: { section: AccountSection }) => {
           <AccountProfile profile={state.profile} />
         ) : section === "access" ? (
           <AccountAccess profile={state.profile} />
+        ) : section === "mcp" ? (
+          <McpConnections granted={state.profile.access === "granted"} />
         ) : section === "api-keys" ? (
           <ApiKeysSection canCreate={state.profile.access === "granted"} />
         ) : (
