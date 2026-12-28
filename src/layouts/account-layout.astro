@@ -1,5 +1,6 @@
 ---
 import "@/styles/global.css";
+import SiteIcons from "@/components/site-icons.astro";
 import AccountHeader from "@/components/account-header.astro";
 
 interface Props {
@@ -17,6 +18,7 @@ const year = new Date().getFullYear();
     <meta charset="utf-8" />
     <meta name="description" content={description} />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <SiteIcons />
     <title>{title} · MerchBase</title>
   </head>
   <body class="min-h-dvh bg-white text-gray-950">

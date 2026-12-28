@@ -1,76 +1,75 @@
 ---
-import Logo from "@/components/logo.astro";
+import BrandLockup from "@/components/brand-lockup.astro";
 import {
-    Alien01Icon,
-    Astronaut01Icon,
-    BalloonsIcon,
-    BubbleTea01Icon,
-    CameraSmile01Icon,
-    CottonCandyIcon,
-    Cupcake02Icon,
-    DoughnutIcon,
-    FlowerIcon,
-    GameController02Icon,
-    GalaxyIcon,
-    HotAirBalloonIcon,
-    IceCream02Icon,
-    InLoveIcon,
-    LollipopIcon,
-    MagicWand01Icon,
-    MachineRobotIcon,
-    MilkCoconutIcon,
-    MonsterIcon,
-    MusicNote02Icon,
-    RainbowIcon,
-    Rocket01Icon,
-    RollerSkateIcon,
-    SmileIcon,
-    SparklesIcon,
-    StarFaceIcon,
-    StarsIcon,
-    SurfboardIcon,
-    SunglassesIcon,
-    ZapIcon,
+  Alien01Icon,
+  Astronaut01Icon,
+  BalloonsIcon,
+  BubbleTea01Icon,
+  CameraSmile01Icon,
+  CottonCandyIcon,
+  Cupcake02Icon,
+  DoughnutIcon,
+  FlowerIcon,
+  GameController02Icon,
+  GalaxyIcon,
+  HotAirBalloonIcon,
+  IceCream02Icon,
+  InLoveIcon,
+  LollipopIcon,
+  MagicWand01Icon,
+  MachineRobotIcon,
+  MilkCoconutIcon,
+  MonsterIcon,
+  MusicNote02Icon,
+  RainbowIcon,
+  Rocket01Icon,
+  RollerSkateIcon,
+  SmileIcon,
+  SparklesIcon,
+  StarFaceIcon,
+  StarsIcon,
+  SurfboardIcon,
+  SunglassesIcon,
+  ZapIcon,
 } from "@hugeicons-pro/core-bulk-rounded";
 import { HugeiconsIcon } from "@hugeicons/react";
 
 const site = Astro.site ?? new URL("http://localhost/");
-const homeHref = new URL("./", site).pathname;
 const isHomePage = Astro.url.pathname === "/";
 const aboutHref = isHomePage ? "#about" : new URL("./about/", site).pathname;
 const isAboutPage = Astro.url.pathname.startsWith("/about");
 
 const funIcons = [
-    Alien01Icon,
-    Astronaut01Icon,
-    Rocket01Icon,
-    GalaxyIcon,
-    RainbowIcon,
-    StarsIcon,
-    SparklesIcon,
-    MagicWand01Icon,
-    BalloonsIcon,
-    HotAirBalloonIcon,
-    Cupcake02Icon,
-    IceCream02Icon,
-    DoughnutIcon,
-    CottonCandyIcon,
-    LollipopIcon,
-    BubbleTea01Icon,
-    MilkCoconutIcon,
-    CameraSmile01Icon,
-    GameController02Icon,
-    MachineRobotIcon,
-    MonsterIcon,
-    RollerSkateIcon,
-    SurfboardIcon,
-    SunglassesIcon,
-    FlowerIcon,
-    InLoveIcon,
-    SmileIcon,
-    StarFaceIcon,
-    MusicNote02Icon,
-    ZapIcon,
+  Alien01Icon,
+  Astronaut01Icon,
+  Rocket01Icon,
+  GalaxyIcon,
+  RainbowIcon,
+  StarsIcon,
+  SparklesIcon,
+  MagicWand01Icon,
+  BalloonsIcon,
+  HotAirBalloonIcon,
+  Cupcake02Icon,
+  IceCream02Icon,
+  DoughnutIcon,
+  CottonCandyIcon,
+  LollipopIcon,
+  BubbleTea01Icon,
+  MilkCoconutIcon,
+  CameraSmile01Icon,
+  GameController02Icon,
+  MachineRobotIcon,
+  MonsterIcon,
+  RollerSkateIcon,
+  SurfboardIcon,
+  SunglassesIcon,
+  FlowerIcon,
+  InLoveIcon,
+  SmileIcon,
+  StarFaceIcon,
+  MusicNote02Icon,
+  ZapIcon,
 ] as const;
 
 const shuffledIcons = [...funIcons].sort(() => Math.random() - 0.5);
@@ -78,18 +77,7 @@ const marqueeIcons = [...shuffledIcons, ...shuffledIcons];
 ---
 
 <header class="flex w-full items-center gap-8 overflow-hidden p-6 pr-0">
-    <a
-        href={homeHref}
-        class="group shrink-0 inline-flex items-center gap-2 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gray-900"
-        data-logo-hover-target
-    >
-        <Logo />
-        <span
-            class="font-display text-[52px] font-extrabold tracking-tight from-gray-900 to-gray-950 text-transparent bg-clip-text bg-gradient-to-br hover:text-indigo-600"
-        >
-            MerchBase
-        </span>
-    </a>
+    <BrandLockup large />
     <div
         class="relative ml-auto flex min-w-0 flex-1 overflow-hidden icon-marquee-container"
     >

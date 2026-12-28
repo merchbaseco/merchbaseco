@@ -1,5 +1,6 @@
 ---
 import "@/styles/global.css";
+import SiteIcons from "@/components/site-icons.astro";
 import Header from "@/components/header.astro";
 import CursorClient from "@/components/cursor.client";
 
@@ -14,6 +15,7 @@ const { title = "MerchBase" } = Astro.props as Props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <SiteIcons />
     <title>{title}</title>
   </head>
   <body class="bg-white text-gray-900 antialiased">

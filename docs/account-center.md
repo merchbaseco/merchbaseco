@@ -103,5 +103,5 @@ for that user. Removing a custom URL is permanent. Neither operation revokes
 Cloudflare OAuth credentials. Reconnect the client to refresh discovery.
 
 The product picker and presets come from the Access Worker catalog. Place
-product icons in `public/mcp-icons/`. For BidBeacon, copy the dashboard’s
-`src/dashboard/public/icon.png` to `public/mcp-icons/bidbeacon.png`.
+product icons in `public/mcp-icons/`. For MerchBase, RankWrangler, and BidBeacon,
+export the approved app icons as 128 × 128 PNGs.
