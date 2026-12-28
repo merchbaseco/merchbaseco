@@ -1,1 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="32" height="32"><style>@media(prefers-color-scheme:dark){.day{display:none}.night{display:inline}}</style><g class="day"><g color="#315ff5" fill="#315ff5" transform="rotate(0 50 50)"><g transform="translate(50 87) scale(1 1) translate(-50 -87)"><path fill-rule="evenodd" fill="#7d9af9" d="M14 40H30V66Q30 72 36 72H64Q70 72 70 66V40H86V72Q86 87 71 87H29Q14 87 14 72Z"/></g><g transform="translate(50 13) scale(1 1) translate(-50 -13)"><path fill-rule="evenodd" fill="currentColor" d="M6 41L17 20Q21 13 28 13H32C39 13 43 27 50 27C57 27 61 13 68 13H72Q79 13 83 20L94 41C102 58 75 67 65 49C59 64 41 64 35 49C25 67 -2 58 6 41Z"/></g></g></g><g class="night" display="none"><g color="#648dff" fill="#648dff" transform="rotate(0 50 50)"><g transform="translate(50 87) scale(1 1) translate(-50 -87)"><path fill-rule="evenodd" fill="#adcaff" d="M14 40H30V66Q30 72 36 72H64Q70 72 70 66V40H86V72Q86 87 71 87H29Q14 87 14 72Z"/></g><g transform="translate(50 13) scale(1 1) translate(-50 -13)"><path fill-rule="evenodd" fill="currentColor" d="M6 41L17 20Q21 13 28 13H32C39 13 43 27 50 27C57 27 61 13 68 13H72Q79 13 83 20L94 41C102 58 75 67 65 49C59 64 41 64 35 49C25 67 -2 58 6 41Z"/></g></g></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+    <style>
+        @media (prefers-color-scheme: dark) {
+            .base { fill: #c0d9ff; }
+            .awning { fill: #7ea5ff; }
+        }
+    </style>
+    <path class="base" fill="#7096ff" d="M2 6H4.5V11.5Q4.5 12.5 5.5 12.5H10.5Q11.5 12.5 11.5 11.5V6H14V12.5Q14 15 11.5 15H4.5Q2 15 2 12.5Z"/>
+    <path class="awning" fill="#4173ff" d="M.3 5.8 2.3 2Q2.85 1 4 1H4.7C6 1 6.8 3.7 8 3.7S10 1 11.3 1H12Q13.15 1 13.7 2L15.7 5.8C17 8.55 13.1 10.3 10.65 7.2C9.7 9.65 6.3 9.65 5.35 7.2C2.9 10.3-1 8.55.3 5.8Z"/>
+</svg>
